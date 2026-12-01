@@ -1,0 +1,562 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Say It Right — Say the hard thing, the right way</title>
+<meta name="description" content="The message you dread writing — to a landlord, a boss, a neighbor, a company — written for you in three tones: Warm, Firm, and Short. You describe it plain. You pick the tone. You send it.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🕊️</text></svg>">
+<meta property="og:title" content="Say It Right — Say the hard thing, the right way">
+<meta property="og:description" content="Describe the situation in your own words. Get three ready-to-send versions — Warm, Firm, and Short. You always send it yourself.">
+<meta property="og:type" content="website">
+<link rel="canonical" href="https://sayitright.goldtouchstudio.com/">
+<meta property="og:url" content="https://sayitright.goldtouchstudio.com/">
+<meta name="twitter:card" content="summary">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --cream:#FBF5EC; --paper:#FFFDF8; --ink:#33272E; --plum:#5B3350; --plum2:#7A4468;
+  --coral:#E4654F; --coral-soft:#FBE3DC; --plum-soft:#F0E4EC; --line:#EFE0D6;
+  --shadow:0 10px 30px rgba(51,39,46,.10); --shadow-lg:0 22px 50px rgba(51,39,46,.16);
+  --r:22px;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:'Nunito',system-ui,-apple-system,'Segoe UI',sans-serif;background:var(--cream);color:var(--ink);line-height:1.55;-webkit-font-smoothing:antialiased}
+.wrap{max-width:1060px;margin:0 auto;padding:0 20px}
+h1,h2,h3{line-height:1.15;color:var(--plum);font-weight:900;letter-spacing:-.01em}
+h2{font-size:clamp(1.7rem,4.5vw,2.5rem);text-align:center;margin-bottom:.4em}
+.sub{text-align:center;max-width:620px;margin:0 auto 2.2em;color:#6E5560;font-size:1.08rem}
+section{padding:64px 0}
+.btn{display:inline-block;background:var(--coral);color:#fff;font-weight:900;padding:16px 34px;border-radius:999px;text-decoration:none;font-size:1.1rem;box-shadow:0 8px 20px rgba(228,101,79,.4);transition:transform .15s,box-shadow .15s;border:none;cursor:pointer}
+.btn:hover{transform:translateY(-2px);box-shadow:0 14px 28px rgba(228,101,79,.45)}
+.btn.plum{background:var(--plum);color:#fff;box-shadow:0 8px 20px rgba(91,51,80,.3)}
+/* header */
+header{padding:10px 0 2px}
+.nav{display:flex;justify-content:space-between;align-items:center}
+.logo{display:flex;align-items:center;gap:8px;font-weight:900;font-size:1.22rem;color:var(--plum)}
+.logo .mark{width:32px;height:32px;border-radius:10px;background:var(--plum);display:grid;place-items:center;box-shadow:var(--shadow)}
+.nav a.cta{font-weight:800;color:var(--plum);text-decoration:none;background:var(--plum-soft);padding:7px 15px;border-radius:999px;font-size:.92rem}
+/* hero */
+.hero{text-align:center;padding:44px 0 30px}
+.hero h1{font-size:clamp(2.3rem,6.5vw,4rem);max-width:820px;margin:0 auto .35em}
+.hero h1 .hl{color:var(--coral)}
+.hero p.lede{font-size:clamp(1.05rem,2.6vw,1.3rem);color:#6E5560;max-width:640px;margin:0 auto 1.6em}
+.hero .fine{margin-top:14px;font-size:.92rem;color:#A08A93}
+/* generic cards */
+.grid{display:grid;gap:18px}
+.g3{grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:var(--r);padding:26px 22px;box-shadow:var(--shadow);transition:transform .18s}
+.card:hover{transform:translateY(-4px)}
+.card .icon{width:52px;height:52px;border-radius:16px;background:var(--plum-soft);display:grid;place-items:center;margin-bottom:14px}
+.card .icon.coral{background:var(--coral-soft)}
+.card h3{font-size:1.12rem;margin-bottom:.35em}
+.card p{color:#6E5560;font-size:.96rem}
+.card ul{list-style:none;color:#6E5560;font-size:.95rem}
+.card ul li{padding:3px 0 3px 20px;position:relative}
+.card ul li:before{content:"";position:absolute;left:2px;top:.62em;width:8px;height:8px;border-radius:50%;background:var(--coral)}
+/* situation + tone samples */
+.situation{max-width:680px;margin:0 auto 26px;background:var(--plum);color:#fff;border-radius:20px;padding:22px 26px;box-shadow:var(--shadow-lg)}
+.situation .s-label{font-size:.78rem;font-weight:900;text-transform:uppercase;letter-spacing:.09em;color:#F2B8A6;margin-bottom:6px}
+.situation p{font-size:1.05rem;line-height:1.5}
+.tone-grid{display:grid;gap:18px;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));max-width:1060px;margin:0 auto}
+.tone{background:var(--paper);border:1px solid var(--line);border-radius:var(--r);padding:24px 22px;box-shadow:var(--shadow);text-align:left;position:relative}
+.tone .t-tag{display:inline-block;font-weight:900;font-size:.8rem;letter-spacing:.06em;text-transform:uppercase;padding:5px 14px;border-radius:999px;margin-bottom:12px}
+.tone.warm .t-tag{background:var(--coral-soft);color:#9C3B28}
+.tone.firm{border:2px solid var(--plum)}
+.tone.firm .t-tag{background:var(--plum);color:#fff}
+.tone.short .t-tag{background:var(--plum-soft);color:var(--plum)}
+.tone .msg{color:#4A3941;font-size:.97rem;line-height:1.6;white-space:pre-line}
+.tone .why{margin-top:14px;padding-top:12px;border-top:1.5px dashed var(--line);color:#8A707C;font-size:.88rem}
+/* follow-up ladder */
+.ladder-flow{max-width:680px;margin:0 auto;display:grid;gap:0}
+.ladder-step{background:var(--paper);border:1px solid var(--line);border-radius:var(--r);padding:22px;box-shadow:var(--shadow);text-align:left}
+.ladder-step.follow{border:2px solid var(--coral)}
+.ladder-step .l-tag{display:inline-block;font-weight:900;font-size:.78rem;letter-spacing:.06em;text-transform:uppercase;padding:5px 14px;border-radius:999px;margin-bottom:10px;background:var(--plum-soft);color:var(--plum)}
+.ladder-step.follow .l-tag{background:var(--coral);color:#fff}
+.ladder-step .msg{color:#4A3941;font-size:.97rem;line-height:1.6;white-space:pre-line}
+.ladder-step p.note{color:#8A707C;font-size:.9rem;margin-top:10px}
+.ladder-arrow{text-align:center;font-size:1.5rem;color:var(--coral);font-weight:900;padding:6px 0;line-height:1}
+/* tone check band */
+.check-band{max-width:860px;margin:0 auto;background:linear-gradient(160deg,#FDF0E9,#FBE3DC);border:2px dashed #EEA08D;border-radius:26px;padding:36px 30px;text-align:center}
+.check-band h2{margin-bottom:.3em}
+.check-band p{color:#7A4A3A;max-width:560px;margin:0 auto 1.4em}
+/* pricing */
+.price{max-width:760px;margin:0 auto}
+.pcard{text-align:left;position:relative}
+.pcard .amt{font-size:2.3rem;font-weight:900;color:var(--plum)}
+.pcard .amt small{font-size:1rem;color:#8A707C;font-weight:700}
+.pcard.pop{border:2.5px solid var(--coral);box-shadow:var(--shadow-lg)}
+.pcard .btn{margin-top:16px;padding:12px 26px;font-size:1rem}
+.tag{position:absolute;top:-14px;right:20px;background:var(--coral);color:#fff;font-weight:900;font-size:.78rem;padding:5px 14px;border-radius:999px;letter-spacing:.04em}
+/* faq */
+.faq{max-width:680px;margin:0 auto}
+details{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:16px 20px;margin-bottom:10px;box-shadow:var(--shadow)}
+summary{font-weight:800;color:var(--plum);cursor:pointer;font-size:1.02rem}
+details p{color:#6E5560;margin-top:8px;font-size:.96rem}
+/* cta + footer */
+.cta-band{text-align:center;background:linear-gradient(160deg,var(--plum),#3E2135);border-radius:30px;padding:52px 26px;color:#fff;box-shadow:var(--shadow-lg)}
+.cta-band h2{color:#fff}
+.cta-band p{color:#E8CFE0;margin-bottom:1.6em}
+.cta-band .fine{margin-top:14px;font-size:.9rem;color:#C4A3B8}
+footer{text-align:center;padding:18px 0 22px;color:#A08A93;font-size:.85rem}
+.workshop-sub{text-align:center;max-width:620px;margin:0 auto 2em;color:#6E5560;font-size:1.08rem}
+.workshop-grid{display:grid;gap:14px;max-width:860px;margin:0 auto;grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
+.workshop-card{display:block;background:var(--paper);border:1px solid var(--line);border-radius:var(--r);padding:18px 22px;text-decoration:none;box-shadow:var(--shadow)}
+.workshop-card .w-name{display:block;font-size:1.1rem;font-weight:900;color:var(--plum);margin-bottom:2px}
+.workshop-card .w-desc{display:block;color:#6E5560;font-size:.95rem}
+.workshop-main{text-align:center;color:#A08A93;font-size:.92rem;margin-top:20px}
+.workshop-main a{color:var(--plum);font-weight:800}
+@media (max-width:560px){section{padding:46px 0}}
+</style>
+
+<style id="ux-usability">
+body{font-size:17px;line-height:1.6}
+.ux-nav{position:sticky;top:0;z-index:1000;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:8px 14px;background:rgba(255,255,255,.97);color:#16161f;border-bottom:1px solid rgba(0,0,0,.14);font-family:inherit}
+.ux-nav .ux-brand{font-weight:800;font-size:1rem;white-space:nowrap}
+.ux-nav .ux-links{display:flex;align-items:center;gap:14px;flex-wrap:wrap;justify-content:flex-end}
+.ux-nav .ux-links a{color:#16161f;text-decoration:none;font-weight:600;font-size:.95rem}
+.ux-nav .ux-links a:hover{text-decoration:underline}
+.ux-nav a.ux-join{background:#16161f;color:#fff!important;padding:10px 16px;border-radius:999px;font-weight:800;min-height:44px;display:inline-flex;align-items:center}
+.ux-steps{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:18px auto 6px;max-width:880px;padding:10px 14px;background:rgba(255,255,255,.85);border:1px solid rgba(0,0,0,.16);border-radius:12px;font-size:.98rem;color:#16161f}
+.ux-steps a{color:#16161f;font-weight:600;text-decoration:none}
+.ux-steps a b{display:block;font-size:.8rem;text-transform:uppercase;letter-spacing:.04em;opacity:.75}
+.ux-steps span{opacity:.6;font-weight:700}
+.ux-demote{background:transparent!important;box-shadow:none!important;border:1.5px solid currentColor!important}
+@media (max-width:560px){.ux-nav .ux-links{gap:9px}.ux-nav .ux-links a{font-size:.88rem}}
+</style>
+<style data-polish="2026">
+/* ==== polish-2026: visual depth layer (accent #5B3350) ==== */
+::selection{background:#5B3350;color:#fff}
+.hero{position:relative;isolation:isolate;box-shadow:inset 0 -1px 0 rgba(30,25,20,.05),inset 0 30px 60px -30px #5B335040}
+.hero::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(560px 300px at 88% -6%,#5B335030,transparent 62%),radial-gradient(520px 320px at -8% 108%,#E4654F26,transparent 60%)}
+.hero img{filter:drop-shadow(0 14px 22px rgba(31,27,20,.18))}
+.hero::after{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(#5B335014 1.5px,transparent 1.6px);background-size:22px 22px;}
+h1,h2{text-wrap:balance}
+button,a[class*="btn"],[class*="card"],[class*="tile"],input,select,textarea{transition:transform .18s ease,box-shadow .25s ease,filter .18s ease}
+@media (hover:hover){
+  button:hover,a[class*="btn"]:hover{transform:translateY(-1px);filter:brightness(1.045)}
+}
+button:active,a[class*="btn"]:active{transform:scale(.97)}
+:focus-visible{outline:3px solid #5B3350;outline-offset:2px;border-radius:6px}
+body::before{content:"";position:fixed;top:0;left:0;right:0;height:3px;z-index:9990;pointer-events:none;background:linear-gradient(90deg,#5B3350,#E4654F)}
+@media (prefers-reduced-motion: no-preference){
+  html{scroll-behavior:smooth}
+  .hero::before{animation:polishGlow 9s ease-in-out infinite alternate}
+  @keyframes polishGlow{from{opacity:.75}to{opacity:1}}
+}
+#appsfx-toggle{position:fixed;right:14px;bottom:14px;z-index:9999;width:44px;height:44px;border-radius:50%;border:1px solid rgba(30,25,20,.14);background:var(--card,#fff);color:inherit;box-shadow:0 8px 22px rgba(31,27,20,.22);font-size:19px;line-height:1;display:flex;align-items:center;justify-content:center;cursor:pointer;opacity:.92}
+#appsfx-toggle:hover{opacity:1}
+</style>
+
+<style data-ease="2026-b">
+/* ==== ease-2026-b: one job, one primary action, one accent ==== */
+body{font-size:17px;line-height:1.6}
+section{padding:56px 0}
+@media (max-width:560px){section{padding:40px 0}}
+.btn{border-radius:999px;padding:16px 28px;font-weight:700;min-height:56px;display:inline-flex;align-items:center;justify-content:center;text-align:center}
+.btn.ghost,.btn.ux-demote{box-shadow:none}
+.btn.plum{background:transparent;color:var(--plum);border:1.5px solid var(--plum);box-shadow:none}
+.pcard .btn{border-radius:999px;padding:16px 28px;font-weight:700;min-height:56px;display:inline-flex;align-items:center}
+.tone.sir-default{outline:3px solid var(--coral);outline-offset:2px}
+.sir-badge{display:none;font-weight:900;font-size:.78rem;letter-spacing:.05em;text-transform:uppercase;background:var(--coral);color:#fff;border-radius:999px;padding:4px 12px;margin-left:8px;vertical-align:2px}
+.tone.sir-default .sir-badge{display:inline-block}
+.hero .btn{font-size:1.12rem}
+.nav a.cta,.ux-nav a.ux-join{min-height:44px}
+</style>
+<style id="artpass-2026">
+/* ==== artpass-2026: colour depth, illustrated scenes, paid-app finish (accent #5B3350) ==== */
+body{background-image:radial-gradient(880px 460px at 108% -60px,#5B33502E,transparent 60%),radial-gradient(760px 520px at -12% 34%,#E4654F24,transparent 55%),linear-gradient(180deg,#5B335012 0,transparent 360px)}
+.art-scene{display:block;width:100%;margin:20px auto 6px;border-radius:26px;overflow:hidden;line-height:0;
+ box-shadow:0 24px 48px -18px rgba(35,25,18,.28),0 4px 14px rgba(35,25,18,.12),inset 0 0 0 1px rgba(255,255,255,.35)}
+.art-scene svg{display:block;width:100%;height:auto}
+.art-strip{display:flex;justify-content:center;align-items:center;gap:22px;padding:30px 0 2px;color:#5B3350}
+.art-strip .ai{width:25px;height:25px;opacity:.8}
+.ai{display:inline-flex;align-items:center;justify-content:center;width:1.3em;height:1.3em;vertical-align:-.28em;color:#5B3350;flex:0 0 auto}
+.ai svg{width:100%;height:100%}
+.step .num .ai,.step-no .ai{width:27px;height:27px;color:#5B3350}
+.card,.step,.tier,.how-card,.pcard,.fcard,.prob-card,.problem-card,.circlecard,.railcard,.sigcard,.monthbox,.drop-card,.mini-card,.rule-card,.secret-card,.dream-card,.year-card,.gotcha-card,.ap-card,.nm-card,.reveal-card,.startcard,.ghostcard,.result-box,.statusbox,.mapbox,.passport-box,.voicebox,.searchbox,.paste-box,.cbox{
+ box-shadow:0 1px 2px rgba(35,25,18,.12),0 12px 26px -12px rgba(35,25,18,.28),inset 0 1px 0 rgba(255,255,255,.65);border:1px solid rgba(35,25,18,.07)}
+details{border:1px solid rgba(35,25,18,.07);box-shadow:0 1px 2px rgba(35,25,18,.12),0 10px 22px -12px rgba(35,25,18,.28),inset 0 1px 0 rgba(255,255,255,.65)}
+.cta,a.btn,button.btn,.btn-primary{background-image:linear-gradient(180deg,rgba(255,255,255,.24),rgba(255,255,255,0) 55%);box-shadow:0 12px 26px -10px #5B335059,0 2px 6px rgba(35,25,18,.12),inset 0 1px 0 rgba(255,255,255,.5)}
+section h2::after{content:"";display:block;width:64px;height:5px;border-radius:99px;margin:13px auto 0;background:linear-gradient(90deg,#5B3350,#E4654F)}
+section:nth-of-type(even){background-image:radial-gradient(640px 220px at 50% -30px,#5B33500D,transparent 70%)}
+summary{list-style:none}
+summary::-webkit-details-marker{display:none}
+
+</style>
+</head>
+<body>
+<nav class="ux-nav" aria-label="Page navigation"><span class="ux-brand">Say It Right</span><span class="ux-links"><a href="#ux-how">How it works</a><a href="#ux-price">Pricing</a><a href="#ux-faq">FAQ</a><a class="ux-join" href="https://docs.google.com/forms/d/e/1FAIpQLSeBG0ZO29HLO9CjPEzxjwOhe4whtbDGX3TYL-KIpaU_hkQuHA/viewform">Write mine — free</a></span></nav>
+
+<header>
+  <div class="wrap nav">
+    <div class="logo">
+      <span class="mark"><svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M20.5 4.6c-2.9.4-5.2 1.7-6.9 3.6C12 6.4 9.7 5.4 7.3 5.6 4.7 5.9 3 7.9 3 10.3c0 1 .3 2 .8 2.8-.9.3-1.7 1-2.3 1.9 1.2-.1 2.3-.5 3.2-1.1.8 1.9 2.7 3.2 5 3.2.5 1 1.4 1.6 2.5 1.7l-.6 2.2h1.7l.8-2.3c3.9-.8 6.4-4.3 6.4-9.1V4.6z" fill="#F2B8A6"/><circle cx="8.2" cy="9.6" r="1.1" fill="#5B3350"/></svg></span>
+      Say It Right
+    </div>
+    <a class="cta" href="https://docs.google.com/forms/d/e/1FAIpQLSeBG0ZO29HLO9CjPEzxjwOhe4whtbDGX3TYL-KIpaU_hkQuHA/viewform">Write mine free</a>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="wrap">
+    <h1>Say the hard thing, <span class="hl">the right way.</span></h1>
+    <p class="lede">The message you&rsquo;ve been dreading — to a landlord, a boss, a neighbor, a company that wronged you. Describe it in your own words. Get back three ready-to-send versions: <b>Warm</b>, <b>Firm</b>, and <b>Short</b>. Say it without starting a war, and without sounding weak.</p>
+    <a class="btn" href="https://docs.google.com/forms/d/e/1FAIpQLSeBG0ZO29HLO9CjPEzxjwOhe4whtbDGX3TYL-KIpaU_hkQuHA/viewform">Write my message — free</a>
+    <div class="fine">Free to join &middot; Free for 3 messages a month &middot; You always send it yourself</div>
+  </div>
+</section>
+<figure class="art-scene" aria-hidden="true"><svg viewBox="0 0 680 300" xmlns="http://www.w3.org/2000/svg" role="img"><defs><linearGradient id="srsky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F3DCE8"/><stop offset="1" stop-color="#FBF5EC"/></linearGradient><radialGradient id="srglow" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#fff" stop-opacity=".85"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient></defs><rect width="680" height="300" fill="url(#srsky)"/><g transform="translate(100,50) scale(0.8)" fill="#fff" opacity="0.7"><ellipse cx="0" cy="0" rx="34" ry="15"/><ellipse cx="24" cy="-7" rx="26" ry="18"/><ellipse cx="-25" cy="-5" rx="22" ry="13"/><ellipse cx="2" cy="6" rx="36" ry="11"/></g><g transform="translate(576,44) scale(0.65)" fill="#fff" opacity="0.65"><ellipse cx="0" cy="0" rx="34" ry="15"/><ellipse cx="24" cy="-7" rx="26" ry="18"/><ellipse cx="-25" cy="-5" rx="22" ry="13"/><ellipse cx="2" cy="6" rx="36" ry="11"/></g><path d="M0 218 Q120 168 260 205 T680 195 V300 H0 Z" fill="#EBD3C8"/><path d="M0 252 Q170 210 350 240 T680 232 V300 H0 Z" fill="#DDB4A6"/><ellipse cx="168" cy="236" rx="92" ry="8" fill="#2b1c10" opacity="0.13"/><g transform="translate(76,84)"><rect x="0" y="0" width="184" height="118" rx="26" fill="#7A4468"/><path d="M52 112 l-6 30 40-26z" fill="#7A4468"/><path d="M28 34 q14-12 26 0 q14-12 26 0 q14-12 26 0 M28 58 q14-12 26 0 q14-12 26 0 q14-12 26 0 M28 82 q14-12 26 0 q14-12 26 0" stroke="#F0C9D8" stroke-width="5" fill="none" stroke-linecap="round"/><path d="M138 26 l10 16 M152 22 l6 18 M126 30 l14 12" stroke="#E4654F" stroke-width="5" stroke-linecap="round"/></g><path d="M286 130 q54-44 108 0" stroke="#5B3350" stroke-width="4" fill="none" stroke-dasharray="1 10" stroke-linecap="round"/><path d="M388 118 l14 14-20 4z" fill="#5B3350"/><ellipse cx="508" cy="236" rx="92" ry="8" fill="#2b1c10" opacity="0.13"/><g transform="translate(420,84)"><rect x="0" y="0" width="184" height="118" rx="26" fill="#FFFDF8" stroke="#EFE0D6" stroke-width="2"/><path d="M120 112 l8 30-44-26z" fill="#FFFDF8"/><path d="M92 82c-17-13-26-21.4-26-30.6C66 44.6 71.4 40 77.6 40c5 0 10.6 2.8 14.4 7.4C95.8 42.8 101.4 40 106.4 40 112.6 40 118 44.6 118 51.4 118 60.6 109 69 92 82z" fill="#E4654F"/><rect x="24" y="26" width="52" height="7" rx="3.5" fill="#EAD9E2"/><rect x="118" y="26" width="42" height="7" rx="3.5" fill="#EAD9E2"/></g><g transform="translate(330,196) rotate(18)"><path d="M0 34 C-14 14-12-12 6-30 C20-14 18 16 0 34z" fill="#fff"/><path d="M0 34 C2 12 4-8 6-28" stroke="#D9B8C6" stroke-width="2.6" fill="none"/></g><path transform="translate(340,66) scale(0.8)" fill="#E4654F" d="M0-10 L2.4-2.4 L10 0 L2.4 2.4 L0 10 L-2.4 2.4 L-10 0 L-2.4-2.4 Z"/><path transform="translate(64,236) scale(0.55)" fill="#5B3350" d="M0-10 L2.4-2.4 L10 0 L2.4 2.4 L0 10 L-2.4 2.4 L-10 0 L-2.4-2.4 Z"/><path transform="translate(624,226) scale(0.55)" fill="#E4654F" d="M0-10 L2.4-2.4 L10 0 L2.4 2.4 L0 10 L-2.4 2.4 L-10 0 L-2.4-2.4 Z"/></svg></figure>
+
+
+<div class="ux-steps" aria-label="Your steps"><a href="#ux-how"><b>Step 1 of 3</b>See how it works</a><span aria-hidden="true">&rarr;</span><a href="#ux-price"><b>Step 2 of 3</b>See pricing</a><span aria-hidden="true">&rarr;</span><a href="https://docs.google.com/forms/d/e/1FAIpQLSeBG0ZO29HLO9CjPEzxjwOhe4whtbDGX3TYL-KIpaU_hkQuHA/viewform"><b>Step 3 of 3</b>Write mine — free</a></div>
+<section style="padding-top:10px">
+  <div class="wrap">
+    <h2 id="ux-how">From knot in your stomach to sent, in three steps</h2>
+    <p class="sub">You already know what happened. You just don&rsquo;t know how to say it. That&rsquo;s the part we do.</p>
+    <div class="grid g3">
+      <div class="card">
+        <div class="icon"><svg width="26" height="26" viewBox="0 0 24 24" fill="none"><path d="M4 5.5A1.5 1.5 0 0 1 5.5 4h13A1.5 1.5 0 0 1 20 5.5v8a1.5 1.5 0 0 1-1.5 1.5H12l-4.6 4v-4H5.5A1.5 1.5 0 0 1 4 13.5v-8z" stroke="#5B3350" stroke-width="1.9" stroke-linejoin="round"/><path d="M8 8.5h8M8 11.5h5" stroke="#E4654F" stroke-width="1.9" stroke-linecap="round"/></svg></div>
+        <h3>1 &middot; Tell it plain</h3>
+        <p>Say what happened the way you&rsquo;d say it out loud — messy, angry, half-finished, all fine. Add what outcome you want: the repair done, the refund, the noise stopped, more time.</p>
+      </div>
+      <div class="card">
+        <div class="icon coral"><svg width="26" height="26" viewBox="0 0 24 24" fill="none"><path d="M5 20V9.5M12 20V4M19 20v-7.5" stroke="#5B3350" stroke-width="2.4" stroke-linecap="round"/><circle cx="5" cy="6.5" r="2" fill="#E4654F"/><circle cx="19" cy="9.5" r="2" fill="#E4654F"/></svg></div>
+        <h3>2 &middot; Pick your tone</h3>
+        <p>We write the same message three ways. <b>Warm</b> keeps the relationship. <b>Firm</b> draws the line. <b>Short</b> says it in three lines flat. Choose the one that sounds like you on your best day.</p>
+      </div>
+      <div class="card">
+        <div class="icon"><svg width="26" height="26" viewBox="0 0 24 24" fill="none"><path d="M21 3.5L10.2 14.3M21 3.5l-6.8 17-3.9-6.2L4 10.4l17-6.9z" stroke="#5B3350" stroke-width="1.9" stroke-linejoin="round"/></svg></div>
+        <h3>3 &middot; Send it</h3>
+        <p>Copy it into your own email or text and send it from your own account, in your own name. We never send anything for you — it&rsquo;s your message, we just helped you find the words.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section style="padding-top:10px">
+  <div class="wrap">
+    <h2>One situation. Three ways to say it.</h2>
+    <p class="sub">This is a real example of what lands in your inbox.</p>
+    <div class="situation">
+      <div class="s-label">The situation, told plain</div>
+      <p>&ldquo;My AC has been out for five days. It&rsquo;s 91 degrees inside. The landlord has said &lsquo;soon&rsquo; twice and nothing has happened. I need it fixed, and I don&rsquo;t want to blow up the relationship — I have to live here.&rdquo;</p>
+    </div>
+
+    <div style="max-width:680px;margin:0 auto 22px;background:var(--paper);border:1px solid var(--line);border-radius:var(--r);padding:20px 22px;box-shadow:var(--shadow);text-align:left">
+      <label for="sirToneSlider" style="font-weight:900;color:var(--plum);display:block;margin-bottom:6px">Your tone — slide to set your default</label>
+      <div style="display:flex;align-items:center;gap:12px">
+        <span style="font-weight:800;color:var(--plum)">Firm</span>
+        <input type="range" id="sirToneSlider" min="0" max="100" value="50" style="flex:1;min-height:44px" aria-label="Tone, Firm to Warm">
+        <span style="font-weight:800;color:var(--plum)">Warm</span>
+      </div>
+      <p style="color:#6E5560;font-size:.95rem;margin-top:6px">Your draft: <b id="sirToneLabel">Balanced — the Short version, up first</b>. Say It Right remembers your tone.</p>
+    </div>
+    <div class="tone-grid" id="sirMainGrid">
+      <div class="tone warm" data-tone="warm">
+        <span class="t-tag">Warm</span><span class="sir-badge">Your draft</span>
+        <p class="msg">Hi Mr. Alvarez — hope you&rsquo;re doing well. I&rsquo;m writing about the air conditioning in 4B. It stopped working on Monday, and with this week&rsquo;s heat the apartment is reaching about 91&deg; in the afternoons, which has made sleeping pretty rough.
+
+I know repairs take some coordinating, and I appreciate you working on it. Is there any chance a technician could be scheduled this week? Even a rough day and time would help me plan around it.
+
+Thanks so much for your help,
+[Your name]</p>
+        <p class="why">Best when: you want the fix <i>and</i> the relationship — a first or second ask.</p>
+      </div>
+      <div class="tone firm" data-tone="firm">
+        <span class="t-tag">Firm</span><span class="sir-badge">Your draft</span>
+        <p class="msg">Hi Mr. Alvarez,
+
+I&rsquo;m following up on the air conditioning in unit 4B, which has been out since Monday — five days now. Indoor temperatures are reaching 91&deg;, and I&rsquo;ve reported this twice without receiving a scheduled repair date.
+
+Please confirm a technician appointment by tomorrow, or let me know in writing when the repair will be completed. I&rsquo;d much rather resolve this directly with you, and I&rsquo;m hoping we can.
+
+Thank you,
+[Your name]</p>
+        <p class="why">Best when: polite has already been tried — clear facts, a deadline, no threats.</p>
+      </div>
+      <div class="tone short" data-tone="short">
+        <span class="t-tag">Short</span><span class="sir-badge">Your draft</span>
+        <p class="msg">Hi — the AC in 4B has been out since Monday (5 days, 91&deg; inside). Can you send me the repair date today? Thanks.</p>
+        <p class="why">Best when: it&rsquo;s a text, a nudge, or the third follow-up and words are wasted.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<section style="padding-top:10px">
+  <div class="wrap">
+    <h2>And if there&rsquo;s no reply? The follow-up ladder.</h2>
+    <p class="sub">Hard conversations rarely end with the first message. When you pick a version, you can set the deadline you gave them — and if it passes with no reply, the next rung arrives on its own: a firmer, shorter draft that refers back to the first message. <b>Say It Right never sends anything itself — drafts only. You read it, you send it, or you ignore it.</b></p>
+    <div class="ladder-flow">
+      <div class="ladder-step">
+        <span class="l-tag">Step 1 · The message you sent (Firm)</span>
+        <p class="msg">&ldquo;&hellip;Please confirm a technician appointment by tomorrow, or let me know in writing when the repair will be completed.&rdquo;</p>
+        <p class="note">You picked Firm above and sent it yourself. Its deadline: <b>tomorrow</b>.</p>
+      </div>
+      <div class="ladder-arrow" aria-hidden="true">&darr;</div>
+      <div class="ladder-step">
+        <span class="l-tag">Step 2 · The deadline passes, no reply</span>
+        <p class="msg">Nothing to do. No checking, no re-writing at midnight — the ladder is already set from the deadline inside your first message.</p>
+      </div>
+      <div class="ladder-arrow" aria-hidden="true">&darr;</div>
+      <div class="ladder-step follow">
+        <span class="l-tag">Step 3 · Arrives the day after your deadline</span>
+        <p class="msg">Hi Mr. Alvarez — following up on my message about the AC in 4B, which has now been out six days. I asked for a repair date by yesterday and haven&rsquo;t heard back.
+
+Please send the appointment time today. If I don&rsquo;t have a date by tomorrow, I&rsquo;ll need to look into the options the lease and local rules give me.
+
+Thank you,
+[Your name]</p>
+        <p class="note"><b>A ready draft, not a sent message.</b> It lands in your email the day after your deadline passes with no reply. Firmer, shorter, and it points back to the first message — copy it, edit it, send it yourself, or ignore it entirely.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section style="padding-top:10px">
+  <div class="wrap">
+    <h2>Hard-moments packs: ready before the moment hits</h2>
+    <p class="sub">Some hard messages you can see coming. Hard-moments packs are ready template packs for the two moments people dread most at work — each one already written in Warm, Firm, and Short, with <b>[brackets]</b> where your details go. Fill them in, pick your tone, send it yourself.</p>
+
+    <div class="situation">
+      <div class="s-label">Pack 1 · Apologizing to a client</div>
+      <p>For when your work slipped — a missed deadline, a mistake, a dropped ball — and the client deserves a straight apology, not excuses. Own it, name the fix, give a date.</p>
+    </div>
+    <div class="tone-grid" style="margin-bottom:34px">
+      <div class="tone warm">
+        <span class="t-tag">Warm</span>
+        <p class="msg">Hi [Client name] — I owe you an apology. [The deliverable] was due [date], and I missed it. That&rsquo;s on me, not on circumstances.
+
+I&rsquo;ve [what you&rsquo;ve done to fix it], and you&rsquo;ll have [the finished thing] by [new date]. Thank you for your patience — I value working with you, and I&rsquo;ll make this right.
+
+[Your name]</p>
+        <p class="why">Best when: the relationship matters most and the slip was a one-off.</p>
+      </div>
+      <div class="tone firm">
+        <span class="t-tag">Firm</span>
+        <p class="msg">Hi [Client name],
+
+I&rsquo;m writing to acknowledge directly: [the deliverable] was due [date] and it was not delivered. I take responsibility for that.
+
+Corrective step: [the fix, in one line]. New delivery date: [date]. If that date doesn&rsquo;t work for your timeline, tell me today and we&rsquo;ll agree on the alternative in writing.
+
+[Your name]</p>
+        <p class="why">Best when: trust needs facts and a date, not warmth — clear, accountable, no groveling.</p>
+      </div>
+      <div class="tone short">
+        <span class="t-tag">Short</span>
+        <p class="msg">[Client name] — I missed the [date] deadline on [deliverable], and I&rsquo;m sorry. It&rsquo;s fixed by [new date]. Full update in your inbox today.</p>
+        <p class="why">Best when: it&rsquo;s a text or a quick heads-up before the fuller note lands.</p>
+      </div>
+    </div>
+
+    <div class="situation">
+      <div class="s-label">Pack 2 · Setting a boundary at work</div>
+      <p>For when &ldquo;yes&rdquo; has become the default and the workload, hours, or scope have quietly doubled. State the limit, name what you <i>can</i> do, and stop there — no over-explaining.</p>
+    </div>
+    <div class="tone-grid">
+      <div class="tone warm">
+        <span class="t-tag">Warm</span>
+        <p class="msg">Hi [Manager&rsquo;s name] — I want to do this well, so I need to be honest about capacity. With [current project] running to [date], I can&rsquo;t take on [the new ask] without something else slipping.
+
+What I <i>can</i> do: [the realistic offer]. If [the new ask] matters more, I&rsquo;m glad to reprioritize — just tell me what should move.
+
+Thanks for understanding,
+[Your name]</p>
+        <p class="why">Best when: you want the limit heard as teamwork, not refusal.</p>
+      </div>
+      <div class="tone firm">
+        <span class="t-tag">Firm</span>
+        <p class="msg">Hi [Manager&rsquo;s name],
+
+I need to set a clear boundary: I&rsquo;m not able to [the ask — e.g., cover weekends outside the agreed rotation / take on a second project this month]. My current commitments are [project + deadline], and adding this would put that work at risk.
+
+I can offer [the alternative]. Beyond that, I&rsquo;ll need us to adjust the existing workload first.
+
+[Your name]</p>
+        <p class="why">Best when: the soft version was already tried and the ask kept coming.</p>
+      </div>
+      <div class="tone short">
+        <span class="t-tag">Short</span>
+        <p class="msg">I can&rsquo;t take on [the ask] this [week/month] — [current project] has me at capacity until [date]. I can do [the smaller offer] instead.</p>
+        <p class="why">Best when: it&rsquo;s a chat message or a hallway ask that needs a clean, kind no.</p>
+      </div>
+    </div>
+    <p class="sub" style="margin-top:1.6em;margin-bottom:0">Packs use only the details you fill into the brackets — nothing is invented, and you always press send.</p>
+  </div>
+</section>
+
+<section style="padding-top:10px">
+  <div class="wrap">
+    <div class="check-band">
+      <h2>Already wrote it at 1 a.m.?</h2>
+      <p>Don&rsquo;t send the first draft of a hard message. Paste yours into Say It Right Plus and we&rsquo;ll soften it — or sharpen it — before it goes: same facts, same you, none of the 1 a.m. regret.</p>
+      <a class="btn plum" href="https://docs.google.com/forms/d/e/1FAIpQLSeBG0ZO29HLO9CjPEzxjwOhe4whtbDGX3TYL-KIpaU_hkQuHA/viewform">Get a tone check</a>
+    </div>
+  </div>
+</section>
+
+<section style="padding-top:10px">
+  <div class="wrap">
+    <h2 id="ux-price">Simple pricing</h2>
+    <p class="sub">The hard messages in a normal life are free. The unlimited plan is for seasons when life gets loud.</p>
+    <div class="grid g3 price" style="grid-template-columns:repeat(auto-fit,minmax(250px,1fr))">
+      <div class="card pcard">
+        <h3>Free</h3>
+        <div class="amt">$0</div>
+        <ul>
+          <li>3 messages a month</li>
+          <li>All three tones — Warm, Firm, Short</li>
+          <li>Delivered to your email, ready to copy</li>
+          <li>Private — never shared, never posted</li>
+        </ul>
+        <a class="btn" href="https://docs.google.com/forms/d/e/1FAIpQLSeBG0ZO29HLO9CjPEzxjwOhe4whtbDGX3TYL-KIpaU_hkQuHA/viewform">Start free</a>
+      </div>
+      <div class="card pcard pop">
+        <span class="tag">FOR LOUD SEASONS</span>
+        <h3>Plus</h3>
+        <div class="amt">$3.99<small>/month</small></div>
+        <ul>
+          <li>Unlimited messages</li>
+          <li>Tone check: paste yours, we soften or sharpen it</li>
+          <li>Follow-up messages when they reply (or don&rsquo;t)</li>
+          <li>Priority turnaround</li>
+        </ul>
+        <a class="btn plum" href="https://buy.stripe.com/7sY4gB6RSdAF9xg8rHdnW0u">Go Plus — $3.99/month</a>
+      </div>
+    </div>
+    <p class="sub" style="margin-top:1.4em;margin-bottom:0">Plus is open now — tap Go Plus to subscribe today. The free plan is always free, and no card is required to join it.</p>
+  </div>
+</section>
+
+<section style="padding-top:10px">
+  <div class="wrap">
+    <h2 id="ux-faq">Fair questions</h2>
+    <div class="faq">
+      <details>
+        <summary>Do you send the message for me?</summary>
+        <p>Never. You are always the sender. We write the words; you copy them into your own email or text and send them from your own account, in your own name. Nothing ever goes out under our name or without you pressing send.</p>
+      </details>
+      <details>
+        <summary>Is my situation private?</summary>
+        <p>Yes. What you tell us is used only to write your message. It is never shared, never posted, never sold, and never used as an example — the sample on this page was written for this page. Ask us to delete your submission at any time and we will.</p>
+      </details>
+      <details>
+        <summary>What kinds of messages can you write?</summary>
+        <p>Landlords and repairs, bosses and coworkers, teachers and schools, neighbors, family and friends, and companies — refunds, broken promises, bad service. If it&rsquo;s a hard thing a reasonable person needs to say, we can help you say it. We don&rsquo;t write threats, harassment, or anything meant to deceive.</p>
+      </details>
+      <details>
+        <summary>Can you check a message I already wrote?</summary>
+        <p>Yes — that&rsquo;s the Plus tone check. Paste in your draft and tell us whether it needs softening or sharpening. You&rsquo;ll get your own words back, steadied: same facts, same point, in the tone that gets it heard.</p>
+      </details>
+      <details>
+        <summary>What if none of the three versions sound like me?</summary>
+        <p>Edit them freely — they&rsquo;re yours. Most people take the Firm facts with the Warm opening, and that&rsquo;s exactly what the three versions are for. Plus members can ask for another pass in a different direction.</p>
+      </details>
+      <details>
+        <summary>What does it cost?</summary>
+        <p>Your first 3 messages each month are free, all three tones included. Plus is $3.99/month for unlimited messages, tone checks on your own drafts, and follow-ups.</p>
+      </details>
+    </div>
+  </div>
+</section>
+
+<section id="start" style="padding-top:6px">
+  <div class="wrap">
+    <div class="cta-band">
+      <h2>The message isn&rsquo;t going to write itself.</h2>
+      <p>Tell it plain. Pick your tone. Send it tonight.</p>
+      <a class="btn" href="https://docs.google.com/forms/d/e/1FAIpQLSeBG0ZO29HLO9CjPEzxjwOhe4whtbDGX3TYL-KIpaU_hkQuHA/viewform">Write my message — free</a>
+      <div class="fine">Free for 3 messages a month &middot; No card required &middot; You always press send</div>
+    </div>
+  </div>
+</section>
+
+<section style="max-width:640px;margin:28px auto;padding:0 18px;">
+    <div style="background:rgba(127,127,127,.07);border:1.5px solid rgba(127,127,127,.28);border-radius:18px;padding:22px;">
+      <h3 style="margin:0 0 6px;font-size:1.25rem;">🕊️ One situation, the Firm version</h3>
+      <p style="margin:0 0 14px;opacity:.75;">Pick the conversation you're dreading and read how it can sound:</p>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;">
+        <button type="button" style="border:1.5px solid rgba(127,127,127,.4);background:transparent;color:inherit;border-radius:999px;padding:9px 16px;font:inherit;font-weight:700;cursor:pointer;min-height:44px;" onclick="srShow(0)">🏠 Landlord</button>
+        <button type="button" style="border:1.5px solid rgba(127,127,127,.4);background:transparent;color:inherit;border-radius:999px;padding:9px 16px;font:inherit;font-weight:700;cursor:pointer;min-height:44px;" onclick="srShow(1)">💼 Boss</button>
+        <button type="button" style="border:1.5px solid rgba(127,127,127,.4);background:transparent;color:inherit;border-radius:999px;padding:9px 16px;font:inherit;font-weight:700;cursor:pointer;min-height:44px;" onclick="srShow(2)">🔊 Neighbor</button>
+      </div>
+      <p id="srOut" style="margin-top:14px;font-size:1.02rem;line-height:1.55;min-height:3.2em;">Your real message comes in all three tones — Warm, Firm, and Short — written from your exact situation.</p>
+      <script>
+      var srLines = [
+        "\u201CHi Mr. Alvarez — writing so it's in one place: the kitchen faucet has leaked since the 12th, and I've asked twice by phone. I need it repaired by Friday, or I'll arrange the repair and deduct it as the lease allows. Happy to give the plumber access any morning this week. — Dana\u201D",
+        "\u201CI want to be straight about my schedule: I can cover one weekend a month, not three. I've picked up the last two, and I'll take the 14th — after that I need the rotation shared as agreed when I was hired. I'm glad to help find coverage for the other dates.\u201D",
+        "\u201CHi — the music after 11 has been waking our kids on school nights, three times this week. I know the walls are thin and I'm not looking for silence, just for it to come down after 11. Thanks for hearing me out.\u201D"
+      ];
+      function srShow(i){ document.getElementById('srOut').textContent = srLines[i]; }
+      </script>
+    </div>
+  </section>
+<section class="workshop" style="padding-top:10px">
+  <p class="workshop-main"><a href="https://www.sglifeinsurance.com/apps/">More Life Apps</a> · <a href="https://www.sglifeinsurance.com/games/">Play Games</a></p>
+</section>
+
+
+<div class="art-strip" aria-hidden="true"><span class="ai" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5.5A1.5 1.5 0 0 1 5.5 4h13A1.5 1.5 0 0 1 20 5.5v9a1.5 1.5 0 0 1-1.5 1.5H12l-5 4v-4H5.5A1.5 1.5 0 0 1 4 14.5z"/></svg></span><span class="ai" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20.5C7 16.5 3.5 13.3 3.5 9.6 3.5 7 5.5 5 8 5c1.7 0 3.2.9 4 2.3C12.8 5.9 14.3 5 16 5c2.5 0 4.5 2 4.5 4.6 0 3.7-3.5 6.9-8.5 10.9z"/></svg></span><span class="ai" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20l1-4.5L16.5 4a2.1 2.1 0 0 1 3 3L8 18.5z"/><path d="M14.5 6l3 3"/></svg></span><span class="ai" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.7 5.3L19 10l-5.3 1.7L12 17l-1.7-5.3L5 10l5.3-1.7z"/><path d="M18.5 15.5l.8 2.2 2.2.8-2.2.8-.8 2.2-.8-2.2-2.2-.8 2.2-.8z" stroke-width="1.3"/></svg></span><span class="ai" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 3.5L10 14M20.5 3.5l-6.8 17-3.7-6.5L3.5 10.3z"/></svg></span></div>
+<footer>
+  <div class="wrap">&copy; 2026 Say It Right</div>
+</footer>
+<script data-polish="2026">
+/* ==== polish-2026: tasteful WebAudio UI sounds (flavor chime) — never autoplays; first tap creates the context ==== */
+(function(){
+  var FLAVOR="chime";
+  var muted=false; try{muted=localStorage.getItem("appsfx.muted")==="1";}catch(e){}
+  var ctx=null,master=null;
+  function ac(){ if(!ctx){ try{ var AC=window.AudioContext||window.webkitAudioContext; if(!AC) return null; ctx=new AC(); master=ctx.createGain(); master.gain.value=.5; master.connect(ctx.destination); }catch(e){ return null; } } if(ctx.state==="suspended"){ ctx.resume(); } return ctx; }
+  function tone(f,delay,dur,type,vol,slide){ if(!ac())return; var t=ctx.currentTime+delay; var o=ctx.createOscillator(),g=ctx.createGain(); o.type=type||"sine"; o.frequency.setValueAtTime(f,t); if(slide){ o.frequency.exponentialRampToValueAtTime(slide,t+dur); } g.gain.setValueAtTime(0,t); g.gain.linearRampToValueAtTime(vol,t+.012); g.gain.exponentialRampToValueAtTime(.0008,t+dur); o.connect(g); g.connect(master); o.start(t); o.stop(t+dur+.05); }
+  function swish(dur,vol){ if(!ac())return; var t=ctx.currentTime; var len=Math.floor(ctx.sampleRate*dur); var buf=ctx.createBuffer(1,len,ctx.sampleRate); var d=buf.getChannelData(0); for(var i=0;i<len;i++){ d[i]=(Math.random()*2-1)*(1-i/len); } var src=ctx.createBufferSource(); src.buffer=buf; var f=ctx.createBiquadFilter(); f.type="bandpass"; f.frequency.setValueAtTime(900,t); f.frequency.exponentialRampToValueAtTime(2600,t+dur); f.Q.value=.8; var g=ctx.createGain(); g.gain.value=vol; src.connect(f); f.connect(g); g.connect(master); src.start(t); }
+  function vary(f){ return f*(0.97+Math.random()*0.06); }
+  function tick(){ if(muted)return; if(FLAVOR==="pageturn"){ swish(.14,.10); return; } tone(vary(660),0,.07,"sine",.05); }
+  function flavorSound(){ if(muted||!ac())return;
+    if(FLAVOR==="jingle"){ tone(523.25,0,.16,"triangle",.10); tone(659.25,.09,.16,"triangle",.10); tone(783.99,.18,.22,"triangle",.11); tone(1046.5,.27,.30,"sine",.09); }
+    else if(FLAVOR==="sparkle"){ tone(1318.5,0,.14,"sine",.07); tone(1567.98,.06,.14,"sine",.07); tone(2093,.12,.20,"sine",.07); tone(2637,.18,.26,"sine",.05); }
+    else if(FLAVOR==="shimmer"){ tone(392,0,.7,"sine",.05,784); tone(587.33,.12,.55,"sine",.045); tone(880,.24,.5,"sine",.04); }
+    else if(FLAVOR==="lullaby"){ tone(659.25,0,.4,"triangle",.07); tone(783.99,.22,.4,"triangle",.06); tone(987.77,.44,.55,"triangle",.06); }
+    else if(FLAVOR==="pageturn"){ swish(.22,.13); tone(440,.05,.25,"sine",.035); tone(660,.16,.3,"sine",.03); }
+    else { tone(659.25,0,.18,"sine",.07); tone(880,.1,.28,"sine",.06); }
+  }
+  window.AppSfx={ tick:tick, success:flavorSound, flavor:flavorSound };
+  document.addEventListener("pointerdown",function(e){ var t=e.target; if(!t||!t.closest)return; if(t.closest("#appsfx-toggle"))return; var demo=t.closest("#demo,.demo,[class*=demo],[id*=demo]"); var hit=t.closest("button,a,input,select,textarea,[role=button]"); if(!hit)return; if(demo){ flavorSound(); } else { tick(); } },{capture:true,passive:true});
+  document.addEventListener("submit",function(){ flavorSound(); },true);
+  var btn=document.createElement("button"); btn.id="appsfx-toggle"; btn.type="button"; btn.setAttribute("aria-label","Toggle page sounds"); btn.title="Page sounds on/off"; btn.textContent=muted?"\uD83D\uDD07":"\uD83D\uDD0A";
+  btn.addEventListener("click",function(){ muted=!muted; try{localStorage.setItem("appsfx.muted",muted?"1":"0");}catch(e){} btn.textContent=muted?"\uD83D\uDD07":"\uD83D\uDD0A"; if(!muted){ tick(); } });
+  function mount(){ if(!document.getElementById("appsfx-toggle")) document.body.appendChild(btn); }
+  if(document.readyState==="loading"){ document.addEventListener("DOMContentLoaded",mount); } else { mount(); }
+})();
+</script>
+
+<script>
+/* Tone slider: selects which generated version is your default draft, remembered on-device */
+(function(){
+  var KEY="sayitright.tone.v1";
+  var slider=document.getElementById("sirToneSlider"); var label=document.getElementById("sirToneLabel");
+  var grid=document.getElementById("sirMainGrid");
+  if(!slider||!grid) return;
+  function pick(v){ if(v<40) return {tone:"firm",text:"Firm — the Firm version, up first"}; if(v>60) return {tone:"warm",text:"Warm — the Warm version, up first"}; return {tone:"short",text:"Balanced — the Short version, up first"}; }
+  function apply(v,save){
+    var p=pick(v);
+    var cards=Array.prototype.slice.call(grid.querySelectorAll(".tone"));
+    cards.forEach(function(c){ c.classList.toggle("sir-default", c.getAttribute("data-tone")===p.tone); });
+    var chosen=grid.querySelector('.tone[data-tone="'+p.tone+'"]');
+    if(chosen && grid.firstElementChild!==chosen){ grid.insertBefore(chosen, grid.firstElementChild); }
+    if(label) label.textContent=p.text;
+    if(save){ try{ localStorage.setItem(KEY,String(v)); }catch(e){} }
+  }
+  var saved=null; try{ saved=localStorage.getItem(KEY); }catch(e){}
+  if(saved!==null && saved!=="" && !isNaN(parseInt(saved,10))){ slider.value=saved; }
+  apply(parseInt(slider.value,10)||0,false);
+  slider.addEventListener("input",function(){ apply(parseInt(slider.value,10)||0,true); });
+})();
+</script>
+</body>
+</html>
