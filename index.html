@@ -800,6 +800,12 @@ b.addEventListener('click',function(){var t=document.getElementById(b.getAttribu
 .ba-dot{flex:0 0 22px;width:22px;height:22px;border-radius:50%;background:#B9B0B5;box-shadow:0 0 0 4px rgba(0,0,0,.06)}
 .ba-dot.ba-green{background:#2E9E5B}.ba-dot.ba-amber{background:#E8A020}.ba-dot.ba-red{background:#D64541}
 .ba-reason{font-size:.98rem;line-height:1.4}
+/* I3 "Is This Seat Taken?": visual receipt beside the tone light — icon + tiny label, only when true of the draft */
+.ba-receipt{display:flex;flex-wrap:wrap;align-items:center;gap:8px;max-width:680px;margin:8px auto 0}
+.ba-receipt[hidden]{display:none}
+.ba-rc-lab{font-size:.72rem;font-weight:900;letter-spacing:.08em;text-transform:uppercase;color:#7A4468}
+.ba-rc-chip{display:inline-flex;align-items:center;gap:6px;background:var(--plum-soft,#F0E4EC);color:var(--plum,#5B3350);border:1px solid rgba(91,51,80,.35);border-radius:999px;padding:4px 12px 4px 8px;font-size:.8rem;font-weight:800;line-height:1.3}
+.ba-rc-chip svg{width:16px;height:16px;flex:none}
 </style>
 <script id="ba-script-sayitright">
 (function(){
@@ -815,6 +821,37 @@ var ta=document.getElementById('sirVoiceDraft');if(!ta)return;
 var panel=document.createElement('div');panel.className='ba-tone';panel.id='baTone';
 panel.innerHTML='<span class="ba-dot" id="baDot" aria-hidden="true"></span><span class="ba-reason" id="baReason" role="status">Start typing — the light checks your tone as you write.</span>';
 ta.parentNode.insertBefore(panel,ta.nextSibling);
+/* I3: receipt icons beside the traffic light. Each icon is earned by a
+   measurable trait of the current draft — nothing is shown on faith:
+   Brief = 60 words or fewer; Warm = a greeting, please, thanks or similar
+   marker is present; Plain words = none of the jargon list below appears. */
+var receipt=document.createElement('div');receipt.className='ba-receipt';receipt.id='baReceipt';receipt.hidden=true;
+receipt.setAttribute('aria-label','What this draft respects');
+panel.parentNode.insertBefore(receipt,panel.nextSibling);
+var RC_SVG={
+ brief:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 11h10M4 16h6"/></svg>',
+ warm:'<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 20.5C7 16.5 3.5 13.3 3.5 9.6 3.5 7 5.4 5 7.8 5c1.6 0 3.2.9 4.2 2.3C13 5.9 14.6 5 16.2 5c2.4 0 4.3 2 4.3 4.6 0 3.7-3.5 6.9-8.5 10.9z"/></svg>',
+ plain:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" aria-hidden="true"><path d="M4 5.5A1.5 1.5 0 0 1 5.5 4h13A1.5 1.5 0 0 1 20 5.5v8a1.5 1.5 0 0 1-1.5 1.5H12l-4.6 4v-4H5.5A1.5 1.5 0 0 1 4 13.5v-8z"/><path d="M8 8.5h8M8 11.5h5" stroke-linecap="round"/></svg>'
+};
+var JARGON=['synergy','leverage','utilize','utilise','per my last','circle back','touch base','bandwidth','streamline','facilitate','commence','endeavor','endeavour','hereby','aforementioned','due to the fact','at this point in time','low-hanging fruit','move the needle','think outside the box','in order to'];
+function receiptTraits(text){
+ var t=(text||'').trim();if(t.length<8)return[];
+ var low=' '+t.toLowerCase().replace(/[^a-z' ]+/g,' ')+' ';
+ var words=t.split(/\s+/).filter(Boolean).length;
+ var out=[];
+ if(words<=60)out.push({icon:'brief',label:'Brief'});
+ if(/\b(hi|hello|dear|please|thank|thanks|appreciate|grateful|sorry|glad|hope)\b/.test(low))out.push({icon:'warm',label:'Warm'});
+ var jargonHit=JARGON.some(function(j){return low.indexOf(' '+j)>-1||low.indexOf(j+' ')>-1;});
+ if(t.length>=20&&!jargonHit)out.push({icon:'plain',label:'Plain words'});
+ return out.slice(0,3);
+}
+function renderReceipt(){
+ var traits=receiptTraits(ta.value);
+ if(!traits.length){receipt.hidden=true;receipt.innerHTML='';return;}
+ receipt.hidden=false;
+ receipt.innerHTML='<span class="ba-rc-lab">This draft</span>'+traits.map(function(c){return '<span class="ba-rc-chip">'+RC_SVG[c.icon]+c.label+'</span>';}).join('');
+ try{localStorage.setItem('sayitright.icons.v1',JSON.stringify({icons:traits.map(function(c){return c.icon;}),at:Date.now()}));}catch(e){}
+}
 var dot=document.getElementById('baDot'),reason=document.getElementById('baReason');
 function assess(text){
  var t=(text||'').trim();
@@ -833,7 +870,7 @@ function assess(text){
  return['green','Calm, clear, and polite — this reads the way you would want to receive it.'];
 }
 var saveTimer=null;
-function update(){var v=assess(ta.value);dot.className='ba-dot'+(v[0]==='none'?'':' ba-'+v[0]);reason.textContent=v[1];
+function update(){var v=assess(ta.value);dot.className='ba-dot'+(v[0]==='none'?'':' ba-'+v[0]);reason.textContent=v[1];renderReceipt();
  clearTimeout(saveTimer);saveTimer=setTimeout(function(){try{localStorage.setItem(KEY,JSON.stringify({draft:ta.value,verdict:v[0]}));}catch(e){}},250);}
 ta.addEventListener('input',update);
 try{var saved=JSON.parse(localStorage.getItem(KEY)||'null');if(saved&&saved.draft&&!ta.value){ta.value=saved.draft;}}catch(e){}
