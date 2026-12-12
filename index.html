@@ -1542,5 +1542,86 @@ if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",
 })();
 </script>
 
+
+<!-- DEC12 sayitright: Idea #10 Tone Sliders, Not Tone Presets (additive only) -->
+<style id="dec12-style-sayitright">
+.dec12sir{max-width:680px;margin:16px 0;background:var(--paper,#fff);border:1px solid var(--line,#ddd);border-radius:20px;box-shadow:var(--shadow,0 8px 24px rgba(0,0,0,.08));padding:22px;text-align:left}
+.dec12sir h3{margin:0 0 6px;font-size:1.25rem;color:var(--plum,#5B3350)}.dec12sir p{margin:0 0 12px;color:#6E5560}
+.dec12sir label{font-weight:900;color:var(--plum,#5B3350);display:flex;justify-content:space-between;margin-top:12px}
+.dec12sir input[type=range]{width:100%;min-height:44px}
+.dec12sir .prev{border:1.5px solid rgba(127,127,127,.35);border-radius:14px;padding:14px;min-height:90px;white-space:pre-wrap;background:#fff}
+.dec12sir button{font:inherit;font-weight:800;min-height:48px;padding:12px 22px;border-radius:999px;border:none;background:var(--plum,#5B3350);color:#fff;cursor:pointer;margin:10px 6px 0 0}
+.dec12sir button.ghost{background:#fff;color:var(--plum,#5B3350);border:2px solid var(--plum,#5B3350)}
+.dec12sir .note{font-size:.88rem;opacity:.75;margin-top:12px}.dec12sir [role=status]{font-weight:700;min-height:1.2em;color:var(--plum,#5B3350)}
+</style>
+<script id="dec12-script-sayitright">
+(function(){
+"use strict";
+if(window.__dec12sirSliders)return;
+var KEY="sayitright.dec12.tonesliders.v1";
+function load(){try{var v=JSON.parse(localStorage.getItem(KEY)||"null");if(v&&typeof v==="object")return v;}catch(e){}return{warmth:50,directness:50,length:50};}
+function save(o){try{localStorage.setItem(KEY,JSON.stringify(o));}catch(e){}}
+function wb(name,t){ if(window.__wb&&window.__wb.features&&typeof window.__wb.features[name]==="function")return window.__wb.features[name](t); return String(t||""); }
+function directTransform(t){
+  var out=wb("softer",String(t||""));
+  out=out.replace(/\bI was wondering if you could\b/gi,"please").replace(/\bI just wanted to\b/gi,"I need to").replace(/\bjust\b/gi,"").replace(/\bmaybe\b/gi,"").replace(/\bsorry,?\s*/gi,"").replace(/\s{2,}/g," ");
+  return out.trim();
+}
+function firstSentences(t,n){var s=String(t||"").match(/[^.!?]+[.!?]+["')\]]*\s*|[^.!?]+$/g);return s?s.slice(0,n).map(function(x){return x.trim();}).join(" "):String(t||"");}
+function blend(src,p){
+  var out=String(src||"").trim(); if(!out)return "";
+  /* Warmth axis: high = warmer(+softer), mid = softer, low = plain words */
+  if(p.warmth>=66)out=wb("warmer",wb("softer",out)); else if(p.warmth>=34)out=wb("softer",out);
+  /* Directness axis: high = direct road transform, low = softer again */
+  if(p.directness>=66)out=directTransform(out); else if(p.directness<=33)out=wb("softer",out);
+  /* Length axis: high = full text, mid = first 3 sentences, low = app's own shorter */
+  if(p.length<=33)out=wb("shorter",out); else if(p.length<66)out=firstSentences(out,3);
+  return out;
+}
+function build(){
+  var ta=document.getElementById("sirVoiceDraft"); if(!ta||document.getElementById("dec12sirPanel"))return;
+  var sec=document.createElement("section"); sec.className="dec12sir"; sec.id="dec12sirPanel"; sec.setAttribute("data-dec12","tone-sliders");
+  sec.innerHTML='<h3>\uD83C\uDF9A\uFE0F Tone Sliders \u2014 dial it, don\u2019t pick a preset</h3>'
+   +'<p>Write your message in the draft box above, then move three sliders. The preview below rebuilds <b>live</b> from the app\u2019s own Softer / Warmer / Shorter transforms and the Direct Road wording \u2014 no presets, just the exact blend you dial in. <b>Say It Right never sends anything itself</b> \u2014 use the tuned text in your draft and send it yourself.</p>'
+   +'<label>Warmth <span id="dec12sirWarmthVal"></span></label><input type="range" id="dec12sirWarmth" min="0" max="100" step="1" aria-label="Warmth">'
+   +'<label>Directness <span id="dec12sirDirectnessVal"></span></label><input type="range" id="dec12sirDirectness" min="0" max="100" step="1" aria-label="Directness">'
+   +'<label>Length <span id="dec12sirLengthVal"></span></label><input type="range" id="dec12sirLength" min="0" max="100" step="1" aria-label="Length">'
+   +'<p style="margin-top:14px"><b>Live preview</b></p><div class="prev" id="dec12sirPreview">Write your message above \u2014 your tuned version appears here as you move the sliders.</div>'
+   +'<p><button type="button" id="dec12sirUse">Use this tuned version in my draft</button> <button type="button" class="ghost" id="dec12sirCopy">Copy it</button></p>'
+   +'<p id="dec12sirStatus" role="status"></p><p class="note">Your slider positions are remembered on this device only. Nothing is sent, shared, or saved anywhere else.</p>';
+  var anchor=document.getElementById("trsirPanel")||document.getElementById("wbToneChips");
+  if(anchor&&anchor.parentNode)anchor.parentNode.insertBefore(sec,anchor.nextSibling); else if(ta.parentNode)ta.parentNode.insertBefore(sec,ta.nextSibling);
+  var prefs=load();
+  var els={warmth:document.getElementById("dec12sirWarmth"),directness:document.getElementById("dec12sirDirectness"),length:document.getElementById("dec12sirLength")};
+  var vals={warmth:document.getElementById("dec12sirWarmthVal"),directness:document.getElementById("dec12sirDirectnessVal"),length:document.getElementById("dec12sirLengthVal")};
+  var status=document.getElementById("dec12sirStatus");
+  function cur(){return{warmth:+els.warmth.value,directness:+els.directness.value,length:+els.length.value};}
+  function render(){
+    var p=cur(); vals.warmth.textContent=p.warmth; vals.directness.textContent=p.directness; vals.length.textContent=p.length;
+    save(p);
+    var src=(ta.value||"").trim(); var prev=document.getElementById("dec12sirPreview");
+    prev.textContent=src?blend(src,p):"Write your message above \u2014 your tuned version appears here as you move the sliders.";
+    return prev.textContent;
+  }
+  ["warmth","directness","length"].forEach(function(k){els[k].value=(typeof prefs[k]==="number"?prefs[k]:50); els[k].addEventListener("input",render);});
+  ta.addEventListener("input",render);
+  document.getElementById("dec12sirUse").addEventListener("click",function(){
+    var src=(ta.value||"").trim(); if(!src){status.textContent="Write your message in the draft box above first.";return;}
+    ta.value=blend(src,cur()); ta.dispatchEvent(new Event("input",{bubbles:true}));
+    status.textContent="Tuned version is now in your draft box \u2014 copy it into your own email or text and send it yourself.";
+  });
+  document.getElementById("dec12sirCopy").addEventListener("click",function(){
+    var t=document.getElementById("dec12sirPreview").textContent;
+    function done(){status.textContent="Copied \u2014 paste it wherever you send from. Nothing was sent by this app.";}
+    if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(t).then(done,done); else done();
+  });
+  render();
+  window.__dec12sirSliders={blend:blend,render:render,KEY:KEY,load:load};
+}
+if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",build);else build();
+})();
+</script>
+<!-- /DEC12 sayitright -->
+
 </body>
 </html>
